@@ -122,3 +122,18 @@ if(form)form.addEventListener('submit',e=>{ e.preventDefault();
 const news=document.getElementById('newsForm');
 if(news)news.addEventListener('submit',e=>{e.preventDefault();
   news.innerHTML='<span style="padding:14px 0">Follow the bay on <a href="https://www.facebook.com/AutoRRcarwash" target="_blank" rel="noopener" style="color:var(--tan)">Facebook →</a></span>';});
+
+/* v2: tab image swap, video play only in view, image parallax */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  try{const d=JSON.parse(t.dataset.tab);const img=document.querySelector('#tabStage .panel .media');
+  if(img&&d.img)img.src=d.img;}catch(e){}}));
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+  if(e.isIntersecting){v.play&&v.play().catch(()=>{});}else{v.pause&&v.pause();}}),{threshold:.15});
+document.querySelectorAll('video').forEach(v=>vio.observe(v));
+if(window.gsap&&window.ScrollTrigger&&!reduced){
+  document.querySelectorAll('.split .panel .media,.locgrid .panel .media,.bayvideo video').forEach(m=>{
+    gsap.fromTo(m,{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:m.closest('section,div'),start:'top bottom',end:'bottom top',scrub:1}});});
+  gsap.utils.toArray('.card,.tcard,.wcard').forEach((c,i)=>{
+    gsap.fromTo(c,{y:44,opacity:0},{y:0,opacity:1,duration:.9,delay:(i%3)*.08,ease:'expo.out',
+      scrollTrigger:{trigger:c,start:'top 92%'}});});
+}
