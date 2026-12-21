@@ -326,3 +326,18 @@ h2.title{font-size:clamp(40px,4.4vw,76px)}
 @media(max-width:1020px){.ihero h1{font-size:clamp(46px,12vw,72px)}.bv-in h2,.philo h2{font-size:clamp(34px,9.5vw,52px)}.car blockquote{font-size:30px}}
 @media(max-width:1020px){.ihero h1{font-size:clamp(42px,11vw,66px)}.bv-in h2{font-size:clamp(32px,8.8vw,48px)}}
 .bv-in h2 em{font-family:"Bebas Neue",sans-serif;font-style:normal;color:#FF7A70}
+
+/* audit v9 captions/prices/sticky */
+.panel .pnum{font-size:13px;font-weight:700;letter-spacing:.18em;color:#fff;background:rgba(6,26,19,.72);padding:7px 12px;border-radius:999px;backdrop-filter:none}
+.panel .pword{color:#fff}
+.panel .pword i{color:#FFD9D4}
+.panel:after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(transparent,rgba(4,20,14,.78));z-index:1;pointer-events:none}
+.panel .media{z-index:0}
+.pricebar{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;background:var(--green,#0B2E24);color:#F5EFE0;padding:18px 20px;font-size:17px}
+.pricebar b{color:#fff}.pricebar .pb-red{color:#FF8A80;font-weight:700}
+.stickycall{position:fixed;right:16px;bottom:16px;z-index:90;background:#E63329;color:#fff;font-weight:700;font-size:16px;padding:14px 22px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-decoration:none}
+.stickycall:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.illus{font-size:14px;opacity:.85;margin-top:10px}
+@media(max-width:640px){.pricebar{font-size:15px;gap:8px 16px}.panel .pnum{font-size:12px}}
+
+.hero .eyebrow,.ihero .eyebrow{color:#F5EFE0;font-size:13px;font-weight:700}
